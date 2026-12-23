@@ -275,8 +275,8 @@ export const [i18nextMiddleware, getLocale, getInstance] = createI18nextMiddlewa
 	detection: {
 		supportedLanguages: ["es", "en"],
 		fallbackLanguage: "en",
-		findLocale({ request }) {
-			return new URL(request.url).pathname.split("/").at(1);
+		async findLocale({ request }) {
+			return new URL(request.url).pathname.split("/").at(1) ?? null;
 		},
 	},
 });
